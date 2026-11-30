@@ -14,6 +14,8 @@
 
 <img src="assets/snake.svg" width="100%" alt="Snake eating the contribution graph">
 
+<a href="https://www.linkedin.com/in/kamalesh-a-p/"><img src="assets/cta-linkedin.svg" width="100%" alt="Open LinkedIn: linkedin.com/in/kamalesh-a-p"></a>
+
 <a href="https://kamaleshayyappan1145.web.app/"><img src="assets/terminal-footer.svg" width="100%" alt="exit: see the portfolio"></a>
 
 </div>
