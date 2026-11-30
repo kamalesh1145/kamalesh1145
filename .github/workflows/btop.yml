@@ -1,0 +1,41 @@
+name: Update btop++ Telemetry
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "README.md"
+      - "build_assets.py"
+      - ".github/workflows/btop.yml"
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate btop++ Telemetry SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python build_assets.py
+
+      - name: Commit updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/btop-dashboard.svg assets/btop-footer-left.svg assets/btop-footer-right.svg
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: refresh btop++ telemetry"
+            git pull --rebase
+            git push
+          fi
