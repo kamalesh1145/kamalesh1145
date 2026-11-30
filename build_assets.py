@@ -1,158 +1,215 @@
-"""Generates the terminal-style animated SVGs for the profile README.
-Edit the data blocks below, then run:  python build_assets.py
-"""
 import html
+import json
+import os
+import urllib.request
+from datetime import datetime, timezone
 
-FONT = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Courier New', monospace"
-BG, BAR, BORDER = "#0a0f1f", "#121a33", "#1f2a52"
-COL = dict(g="#22c55e", b="#60a5fa", c="#00e5ff", v="#a78bfa", a="#f59e0b",
-           w="#e6ebff", d="#6b789f", t="#4b5578", r="#ef4444", y="#facc15")
-LH, X0, FS = 22, 28, 14
-PORTFOLIO = "https://kamaleshayyappan1145.web.app/"
+USERNAME = "kamalesh1145"
+OUT_DIR = "assets"
+os.makedirs(OUT_DIR, exist_ok=True)
 
-def esc(s): return html.escape(s, quote=False)
-def S(text, col="w", bold=False): return (text, col, bold)
-PROMPT = [S("kamalesh", "g", True), S("@", "w"), S("homelab", "c", True), S(":", "w"), S("~", "b"), S("$ ", "w")]
+# btop palette (matches GitHub Dark #0D1117)
+BG = "#0D1117"
+PANEL = "#11161F"
+BORDER = "#21262D"
+CYAN = "#00E5FF"
+GREEN = "#3FB950"
+AMBER = "#F59E0B"
+BLUE = "#60A5FA"
+TEXT = "#E6EDF3"
+MUTED = "#8B949E"
+FONT = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
 
-def tspans(spans):
-    out = ""
-    for text, col, bold in spans:
-        wt = ' font-weight="700"' if bold else ""
-        out += f'<tspan fill="{COL[col]}"{wt}>{esc(text)}</tspan>'
-    return out
 
-def fade(t, T):
-    a = t / T; b = min((t + 0.02) / T, 0.999)
-    return f'<animate attributeName="{{attr}}" values="0;0;1;1" keyTimes="0;{a:.4f};{b:.4f};1" dur="{T:.2f}s" repeatCount="indefinite"/>'
+def fetch_json(url: str):
+    headers = {"User-Agent": f"{USERNAME}-btop-readme", "Accept": "application/vnd.github+json"}
+    token = os.getenv("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8"))
 
-def term(fname, title, lines, hold=6.0, slim=False, aria="terminal", w=1000):
-    top = 0 if slim else 40
-    pad = 12 if slim else 18
-    h = top + pad + len(lines) * LH + pad
-    last = 0
-    for l in lines:
-        last = max(last, l["t"] + (0.2 + 0.06 * len(l["cmd"]) if "cmd" in l else 0))
-    T = last + hold
-    b = f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="{BG}" stroke="{BORDER}" stroke-width="2"/>'
-    if not slim:
-        b += f'<path d="M1 13a12 12 0 0 1 12-12h{w-26}a12 12 0 0 1 12 12v27H1z" fill="{BAR}"/>'
-        b += f'<line x1="1" y1="40" x2="{w-1}" y2="40" stroke="{BORDER}" stroke-width="1"/>'
-        for i, c in enumerate(["#ef4444", "#facc15", "#22c55e"]):
-            b += f'<circle cx="{24+i*20}" cy="20" r="6" fill="{c}"/>'
-        b += f'<text x="{w/2}" y="25" text-anchor="middle" font-family="{FONT}" font-size="13" fill="{COL["d"]}">{esc(title)}</text>'
-        b += (f'<rect x="2" y="42" width="{w-4}" height="56" fill="url(#scan)" opacity=".35">'
-              f'<animateTransform attributeName="transform" type="translate" values="0 0;0 {max(h-100,10)};0 0" dur="9s" repeatCount="indefinite"/></rect>')
-    for i, l in enumerate(lines):
-        y = top + pad + i * LH + 15
-        t = l["t"]
-        g = f'<g opacity="0">{fade(t, T).format(attr="opacity")}'
-        if "cmd" in l:
-            txt = f'<text x="{X0}" y="{y}" font-family="{FONT}" font-size="{FS}" xml:space="preserve" style="white-space:pre">{tspans(PROMPT)}'
-            for k, ch in enumerate(l["cmd"]):
-                ct = t + 0.2 + k * 0.06
-                txt += f'<tspan fill="{COL["w"]}" fill-opacity="0">{fade(ct, T).format(attr="fill-opacity")}{esc(ch)}</tspan>'
-            txt += "</text>"
-            g += txt
-        elif l.get("cursor"):
-            g += (f'<text x="{X0}" y="{y}" font-family="{FONT}" font-size="{FS}" xml:space="preserve" style="white-space:pre">{tspans(PROMPT)}'
-                  f'<tspan fill="{COL["c"]}">&#9608;<animate attributeName="fill-opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></tspan></text>')
-        else:
-            for x, spans in l["segs"]:
-                g += f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{FS}" xml:space="preserve" style="white-space:pre">{tspans(spans)}</text>'
-        b += g + "</g>"
-    defs = (f'<linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{COL["c"]}" stop-opacity="0"/>'
-            f'<stop offset=".5" stop-color="{COL["c"]}" stop-opacity=".07"/><stop offset="1" stop-color="{COL["c"]}" stop-opacity="0"/></linearGradient>')
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(aria)}">'
-           f'<defs>{defs}</defs>{b}</svg>')
-    open(f"assets/{fname}", "w", encoding="utf-8").write(svg)
 
-def out(t, *spans, x=X0): return {"t": t, "segs": [(x, list(spans))]}
-def cmd(t, c): return {"t": t, "cmd": c}
-def blank(t): return {"t": t, "segs": [(X0, [S(" ")])]}
-
-# ---------------- ABOUT (whoami + neofetch) ----------------
-def about():
-    logo = ["    .--------.   ", "   (  ======  )  ", "    `--------'   ", "    |        |   ", "    |  ETL   |   ",
-            "    |        |   ", "    .--------.   ", "   (  ======  )  ", "    `--------'   "]
-    logo_col = ["c", "c", "c", "v", "v", "v", "c", "c", "c"]
-    info = [
-        [S("kamalesh", "g", True), S("@", "w"), S("homelab", "c", True)],
-        [S("-------------------", "t")],
-        [S("role     ", "c", True), S("Data Engineer, Automation Specialist")],
-        [S("base     ", "c", True), S("Chennai, India")],
-        [S("edu      ", "c", True), S("B.Tech IT, Rajalakshmi Engineering College")],
-        [S("shell    ", "c", True), S("bash, python")],
-        [S("stack    ", "c", True), S("n8n, Playwright, BigQuery, Docker")],
-        [S("homelab  ", "c", True), S("TrueNAS, Docker, Rclone")],
-        [S("status   ", "c", True), S("\u25cf ", "g"), S("open for work", "g")],
-        [S("\u2588\u2588\u2588", "r"), S("\u2588\u2588\u2588", "a"), S("\u2588\u2588\u2588", "g"), S("\u2588\u2588\u2588", "c"), S("\u2588\u2588\u2588", "b"), S("\u2588\u2588\u2588", "v")],
+def get_public_profile_and_repos():
+    user = fetch_json(f"https://api.github.com/users/{USERNAME}")
+    repos_raw = fetch_json(
+        f"https://api.github.com/users/{USERNAME}/repos?type=public&sort=pushed&per_page=100"
+    )
+    # Strictly public, non-fork, non-profile repos
+    public_repos = [
+        r for r in repos_raw
+        if not r.get("private", False)
+        and not r.get("fork", False)
+        and r.get("name", "").lower() != USERNAME.lower()
     ]
-    lines = [cmd(0.4, "whoami"),
-             out(1.5, S("kamalesh \u2014 data engineer & automation specialist", "w")),
-             blank(1.6),
-             cmd(2.2, "neofetch")]
-    t = 3.3
-    for i in range(len(info)):
-        segs = []
-        if i < len(logo): segs.append((X0, [S(logo[i], logo_col[i], True)]))
-        segs.append((300, info[i]))
-        lines.append({"t": t + i * 0.14, "segs": segs})
-    t2 = t + len(info) * 0.14 + 0.4
-    lines += [blank(t2), cmd(t2 + 0.3, "cat mission.txt"),
-              out(t2 + 1.9, S("building workflows that scale.", "a")),
-              blank(t2 + 2.0), {"t": t2 + 2.3, "cursor": True}]
-    term("terminal-about.svg", "kamalesh@homelab: ~", lines, aria="Terminal showing whoami and neofetch for Kamalesh")
+    return user, public_repos
 
-# ---------------- SKILLS (tree) ----------------
-TREE = [
-    ("automation", [("n8n", "workflow engine, RPA"), ("Claude", "AI assistant"), ("Postman", "API testing"), ("Webhooks + CRON", "event-driven runs")]),
-    ("web-scraping", [("Playwright", ""), ("Selenium", ""), ("Puppeteer", ""), ("Scrapling", "stealth crawling"), ("Lightpanda", "headless browser")]),
-    ("devops-infra", [("Docker", ""), ("Linux", ""), ("GitHub Actions", "CI/CD"), ("Rclone", "automated backups"), ("TrueNAS", "homelab NAS")]),
-    ("data-processing", [("BigQuery", "cloud warehouse"), ("PostgreSQL", ""), ("Pandas", ""), ("NumPy", ""), ("ETL pipelines", "")]),
-    ("languages", [("Python", ""), ("Shell Script", "")]),
-]
-def skills():
-    lines = [cmd(0.4, "tree ~/skills"), out(1.5, S("~/skills", "b", True))]
-    t = 1.65
-    files = 0
-    for gi, (grp, items) in enumerate(TREE):
-        last_g = gi == len(TREE) - 1
-        lines.append(out(t, S("\u2514\u2500\u2500 " if last_g else "\u251c\u2500\u2500 ", "t"), S(grp + "/", "c", True))); t += 0.13
-        for ii, (name, note) in enumerate(items):
-            last_i = ii == len(items) - 1
-            trunk = "    " if last_g else "\u2502   "
-            branch = "\u2514\u2500\u2500 " if last_i else "\u251c\u2500\u2500 "
-            spans = [S(trunk + branch, "t"), S(name.ljust(18), "w")]
-            if note: spans.append(S("# " + note, "d"))
-            lines.append(out(t, *spans)); t += 0.13; files += 1
-    lines += [blank(t), out(t + 0.1, S(f"{len(TREE)} directories, {files} files", "d")), blank(t + 0.2), {"t": t + 0.5, "cursor": True}]
-    term("terminal-skills.svg", "kamalesh@homelab: ~/skills", lines, aria="Skills shown as a tree: automation, web scraping, devops, data processing, languages")
 
-# ---------------- COMMAND HEADERS ----------------
-def header(fname, command, note, aria):
-    lines = [cmd(0.3, command), out(0.3 + 0.2 + 0.06 * len(command) + 0.3, S("# " + note, "d"))]
-    term(fname, "", lines, hold=7, slim=True, aria=aria)
+def svg_wrap(width: int, height: int, body: str) -> str:
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img">\n'
+        f'  <style>text {{ font-family: {FONT}; }}</style>\n'
+        f'  <rect width="{width}" height="{height}" rx="8" fill="{BG}" stroke="{BORDER}" stroke-width="1.2"/>\n'
+        f'{body}\n'
+        f'</svg>\n'
+    )
 
-# ---------------- LINK BARS (portfolio, linkedin) ----------------
-def link_bar(fname, command, msg, aria):
-    lines = [cmd(0.3, command), out(0.5 + 0.06 * len(command) + 0.4, S(msg, "g")),
-             {"t": 0.5 + 0.06 * len(command) + 0.8, "cursor": True}]
-    term(fname, "", lines, hold=6, slim=True, aria=aria)
 
-def cta():
-    link_bar("cta-portfolio.svg", "open kamaleshayyappan1145.web.app",
-             "-> projects, skills, contact: everything lives here", "Open Kamalesh's portfolio website")
-    link_bar("cta-linkedin.svg", "open linkedin.com/in/kamalesh-a-p",
-             "-> connect with me on LinkedIn", "Open Kamalesh's LinkedIn profile")
+def panel_title(x: int, y: int, label: str, color: str = CYAN) -> str:
+    pad_w = len(label) * 7.6 + 18
+    return (
+        f'  <rect x="{x}" y="{y - 13}" width="{pad_w:.0f}" height="18" rx="4" fill="{BG}"/>\n'
+        f'  <text x="{x + 9}" y="{y}" fill="{color}" font-size="12" font-weight="700">{html.escape(label)}</text>'
+    )
 
-# ---------------- FOOTER ----------------
-def footer():
-    lines = [cmd(0.4, "exit"), out(1.4, S("logout", "w")),
-             out(1.8, S("[process completed] thanks for stopping by.", "d")),
-             out(2.2, S("portfolio: ", "d"), S("kamaleshayyappan1145.web.app", "c", True))]
-    term("terminal-footer.svg", "kamalesh@homelab: ~", lines, hold=6, aria="Terminal exit message")
 
-about(); skills(); cta(); footer()
-header("cmd-streak.svg", "gh streak --user kamalesh1145", "current and longest contribution streaks", "Streak section")
-header("cmd-snake.svg", "./snake --eat contributions", "the snake eats the contribution graph", "Snake section")
-print("ok")
+def write_svg(filename: str, content: str):
+    with open(os.path.join(OUT_DIR, filename), "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+def build_header(user: dict, public_count: int):
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    name = html.escape(user.get("name") or "Kamalesh")
+    followers = user.get("followers", 0)
+    body = f"""
+  <rect x="12" y="14" width="872" height="108" rx="6" fill="{PANEL}" stroke="{BORDER}"/>
+  {panel_title(26, 18, "btop++ // whoami & neofetch", CYAN)}
+  <text x="28" y="46" fill="{GREEN}" font-size="13" font-weight="700">USER</text>
+  <text x="115" y="46" fill="{TEXT}" font-size="13">{name} ({USERNAME})</text>
+  <text x="640" y="46" fill="{MUTED}" font-size="12">SYNC: {now}</text>
+
+  <text x="28" y="70" fill="{BLUE}" font-size="13" font-weight="700">HOST</text>
+  <text x="115" y="70" fill="{TEXT}" font-size="13">github.com/{USERNAME}</text>
+  <text x="640" y="70" fill="{CYAN}" font-size="12">PUBLIC REPOS: {public_count}</text>
+
+  <text x="28" y="94" fill="{AMBER}" font-size="13" font-weight="700">STATUS</text>
+  <text x="115" y="94" fill="{GREEN}" font-size="13">● ONLINE</text>
+  <text x="200" y="94" fill="{MUTED}" font-size="13">|  automation · web-scraping · devops-infra · data-processing</text>
+  <text x="640" y="94" fill="{AMBER}" font-size="12">FOLLOWERS: {followers}</text>
+"""
+    write_svg("btop-header.svg", svg_wrap(896, 134, body))
+
+
+def build_cta(filename: str, key: str, label: str, url_text: str, accent: str):
+    body = f"""
+  <rect x="10" y="12" width="420" height="44" rx="6" fill="{PANEL}" stroke="{accent}" stroke-opacity="0.65"/>
+  <text x="24" y="39" fill="{accent}" font-size="13" font-weight="700">[{key}] {html.escape(label)}</text>
+  <text x="155" y="39" fill="{TEXT}" font-size="12">{html.escape(url_text)}</text>
+  <text x="406" y="39" fill="{MUTED}" font-size="13">↗</text>
+"""
+    write_svg(filename, svg_wrap(440, 68, body))
+
+
+def build_skills():
+    # Exact 5 categories from your current README
+    skills = [
+        ("automation",      "Playwright · Selenium · Cron · CI/CD",      90, CYAN),
+        ("web-scraping",    "Requests · BeautifulSoup · API Intercept",  92, GREEN),
+        ("devops-infra",    "Docker · Linux · SSH · GitHub Actions",     82, BLUE),
+        ("data-processing", "ETL · Spark · SQL · Parquet · Pipelines",   94, AMBER),
+        ("languages",       "Python · Node.js · Java · Scala · SQL",     90, CYAN),
+    ]
+    rows = []
+    y = 48
+    for cat, stack, pct, color in skills:
+        bar_w = int(180 * (pct / 100))
+        rows.append(
+            f'  <text x="28" y="{y}" fill="{color}" font-size="13" font-weight="700">{cat:<16}</text>\n'
+            f'  <rect x="175" y="{y - 11}" width="180" height="12" rx="3" fill="{BG}" stroke="{BORDER}"/>\n'
+            f'  <rect x="175" y="{y - 11}" width="{bar_w}" height="12" rx="3" fill="{color}" fill-opacity="0.85"/>\n'
+            f'  <text x="366" y="{y}" fill="{TEXT}" font-size="12">{pct}%</text>\n'
+            f'  <text x="412" y="{y}" fill="{MUTED}" font-size="12">{html.escape(stack)}</text>'
+        )
+        y += 28
+
+    height = y + 14
+    body = (
+        f'  <rect x="12" y="14" width="872" height="{height - 26}" rx="6" fill="{PANEL}" stroke="{BORDER}"/>\n'
+        f'  {panel_title(26, 18, "cpu / skills telemetry", GREEN)}\n'
+        + "\n".join(rows)
+    )
+    write_svg("btop-skills.svg", svg_wrap(896, height, body))
+
+
+def build_public_repos_table(public_repos: list):
+    top_repos = public_repos[:6]
+    rows = [
+        f'  <text x="28" y="46" fill="{MUTED}" font-size="12" font-weight="700">PID</text>',
+        f'  <text x="86" y="46" fill="{MUTED}" font-size="12" font-weight="700">REPO (PUBLIC)</text>',
+        f'  <text x="320" y="46" fill="{MUTED}" font-size="12" font-weight="700">LANG</text>',
+        f'  <text x="440" y="46" fill="{MUTED}" font-size="12" font-weight="700">STARS</text>',
+        f'  <text x="515" y="46" fill="{MUTED}" font-size="12" font-weight="700">UPDATED</text>',
+        f'  <text x="625" y="46" fill="{MUTED}" font-size="12" font-weight="700">DESCRIPTION</text>',
+        f'  <line x1="24" y1="54" x2="872" y2="54" stroke="{BORDER}"/>',
+    ]
+
+    y = 76
+    if not top_repos:
+        rows.append(
+            f'  <text x="28" y="{y}" fill="{MUTED}" font-size="13">No public repositories found.</text>'
+        )
+        y += 26
+    else:
+        for idx, r in enumerate(top_repos, start=1):
+            pid = 1000 + idx * 17
+            name = html.escape((r.get("name") or "")[:24])
+            lang = html.escape((r.get("language") or "—")[:12])
+            stars = r.get("stargazers_count", 0)
+            pushed = (r.get("pushed_at") or "")[:10]
+            desc = html.escape(((r.get("description") or "Public repository").strip())[:32])
+            rows.append(
+                f'  <text x="28" y="{y}" fill="{MUTED}" font-size="12">{pid}</text>\n'
+                f'  <text x="86" y="{y}" fill="{CYAN}" font-size="12" font-weight="700">{name}</text>\n'
+                f'  <text x="320" y="{y}" fill="{GREEN}" font-size="12">{lang}</text>\n'
+                f'  <text x="440" y="{y}" fill="{AMBER}" font-size="12">★ {stars}</text>\n'
+                f'  <text x="515" y="{y}" fill="{BLUE}" font-size="12">{pushed}</text>\n'
+                f'  <text x="625" y="{y}" fill="{TEXT}" font-size="12">{desc}</text>'
+            )
+            y += 26
+
+    height = y + 12
+    body = (
+        f'  <rect x="12" y="14" width="872" height="{height - 26}" rx="6" fill="{PANEL}" stroke="{BORDER}"/>\n'
+        f'  {panel_title(26, 18, "proc // public github repositories", AMBER)}\n'
+        + "\n".join(rows)
+    )
+    write_svg("btop-repos.svg", svg_wrap(896, height, body))
+
+
+def build_section_bar(filename: str, title: str, right_tag: str, color: str):
+    body = f"""
+  <rect x="12" y="8" width="872" height="28" rx="6" fill="{PANEL}" stroke="{BORDER}"/>
+  <text x="26" y="26" fill="{color}" font-size="12" font-weight="700">▸ {html.escape(title)}</text>
+  <text x="740" y="26" fill="{MUTED}" font-size="11">{html.escape(right_tag)}</text>
+"""
+    write_svg(filename, svg_wrap(896, 44, body))
+
+
+def build_footer():
+    body = f"""
+  <rect x="12" y="8" width="872" height="32" rx="6" fill="{PANEL}" stroke="{BORDER}"/>
+  <text x="26" y="28" fill="{CYAN}" font-size="12" font-weight="700">[q] exit</text>
+  <text x="108" y="28" fill="{MUTED}" font-size="12">│  open portfolio → kamaleshayyappan1145.web.app</text>
+  <text x="742" y="28" fill="{GREEN}" font-size="12">● btop telemetry</text>
+"""
+    write_svg("btop-footer.svg", svg_wrap(896, 48, body))
+
+
+def main():
+    user, public_repos = get_public_profile_and_repos()
+    build_header(user, len(public_repos))
+    build_cta("cta-portfolio.svg", "F1", "PORTFOLIO", "kamaleshayyappan1145.web.app", CYAN)
+    build_cta("cta-linkedin.svg", "F2", "LINKEDIN", "linkedin.com/in/kamalesh-a-p", BLUE)
+    build_skills()
+    build_public_repos_table(public_repos)
+    build_section_bar("btop-streak-bar.svg", "net / gh streak", "live demodab feed", AMBER)
+    build_section_bar("btop-snake-bar.svg", "mem / contribution snake", "github actions svg", GREEN)
+    build_footer()
+    print(f"Generated btop SVGs in ./{OUT_DIR} ({len(public_repos)} public repos).")
+
+
+if __name__ == "__main__":
+    main()
