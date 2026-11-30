@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="478" viewBox="0 0 896 478" role="img" aria-label="btop++ Telemetry Dashboard for kamalesh1145">
+  <defs>
+    <pattern id="hatch-0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#090E17"/>
+      <rect x="0" y="0" width="2" height="2" fill="#22D3EE" fill-opacity="0.38"/>
+      <rect x="2" y="2" width="2" height="2" fill="#22D3EE" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="hatch-1" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#090E17"/>
+      <rect x="0" y="0" width="2" height="2" fill="#F59E0B" fill-opacity="0.38"/>
+      <rect x="2" y="2" width="2" height="2" fill="#F59E0B" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="hatch-2" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#090E17"/>
+      <rect x="0" y="0" width="2" height="2" fill="#34D399" fill-opacity="0.38"/>
+      <rect x="2" y="2" width="2" height="2" fill="#34D399" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="hatch-3" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#090E17"/>
+      <rect x="0" y="0" width="2" height="2" fill="#60A5FA" fill-opacity="0.38"/>
+      <rect x="2" y="2" width="2" height="2" fill="#60A5FA" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="hatch-4" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#090E17"/>
+      <rect x="0" y="0" width="2" height="2" fill="#C084FC" fill-opacity="0.38"/>
+      <rect x="2" y="2" width="2" height="2" fill="#C084FC" fill-opacity="0.22"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .healthy-dot { animation: blink 2.2s ease-in-out infinite; }
+  </style>
+
+  <!-- Outer btop++ Frame -->
+  <rect x="0.75" y="0.75" width="894.5" height="476.5" rx="10" fill="#0B101B" stroke="#232B3A" stroke-width="1.5"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace">
+    <!-- Top Header Bar -->
+    <text x="26" y="34" fill="#22D3EE" font-size="13.5" font-weight="700">btop++</text>
+    <text x="88" y="34" fill="#8B949E" font-size="13">node:</text>
+    <text x="132" y="34" fill="#E6EDF3" font-size="13" font-weight="700">kamalesh1145@chennai</text>
+
+    <circle cx="624" cy="29.5" r="3.5" fill="#34D399" class="healthy-dot"/>
+    <text x="634" y="34" fill="#34D399" font-size="12.5" font-weight="600">HEALTHY</text>
+    <text x="702" y="34" fill="#F59E0B" font-size="12.5" font-weight="600">STREAK: LIVE</text>
+    <text x="870" y="34" text-anchor="end" fill="#8B949E" font-size="12.5">IST 02:58:22</text>
+    <line x1="26" y1="50" x2="870" y2="50" stroke="#232B3A" stroke-width="1"/>
+
+    <!-- LEFT PANEL: TOP LANGUAGES -->
+    <rect x="26" y="76" width="414" height="232" rx="6" fill="#0D1320" stroke="#232B3A" stroke-width="1.2"/>
+    <rect x="44" y="65" width="148" height="20" fill="#0B101B"/>
+    <text x="50" y="79" fill="#22D3EE" font-size="12" font-weight="700">┌ TOP LANGUAGES ┐</text>
+    <text x="50" y="132" fill="#22D3EE" font-size="13" font-weight="700">Python</text>
+    <text x="190" y="132" fill="#22D3EE" font-size="13" font-weight="700">[</text>
+    <rect x="200" y="121" width="104" height="12" fill="url(#hatch-0)" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="0.8"/>
+    <rect x="200" y="121" width="56" height="12" fill="#22D3EE"/>
+    <text x="307" y="132" fill="#22D3EE" font-size="13" font-weight="700">]</text>
+    <text x="418" y="132" text-anchor="end" fill="#E6EDF3" font-size="13">54%</text>
+    <text x="50" y="162" fill="#F59E0B" font-size="13" font-weight="700">SQL</text>
+    <text x="190" y="162" fill="#F59E0B" font-size="13" font-weight="700">[</text>
+    <rect x="200" y="151" width="104" height="12" fill="url(#hatch-1)" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="0.8"/>
+    <rect x="200" y="151" width="23" height="12" fill="#F59E0B"/>
+    <text x="307" y="162" fill="#F59E0B" font-size="13" font-weight="700">]</text>
+    <text x="418" y="162" text-anchor="end" fill="#E6EDF3" font-size="13">22%</text>
+    <text x="50" y="192" fill="#34D399" font-size="13" font-weight="700">JavaScript</text>
+    <text x="190" y="192" fill="#34D399" font-size="13" font-weight="700">[</text>
+    <rect x="200" y="181" width="104" height="12" fill="url(#hatch-2)" stroke="#34D399" stroke-opacity="0.45" stroke-width="0.8"/>
+    <rect x="200" y="181" width="12" height="12" fill="#34D399"/>
+    <text x="307" y="192" fill="#34D399" font-size="13" font-weight="700">]</text>
+    <text x="418" y="192" text-anchor="end" fill="#E6EDF3" font-size="13">12%</text>
+    <text x="50" y="222" fill="#60A5FA" font-size="13" font-weight="700">Shell</text>
+    <text x="190" y="222" fill="#60A5FA" font-size="13" font-weight="700">[</text>
+    <rect x="200" y="211" width="104" height="12" fill="url(#hatch-3)" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="0.8"/>
+    <rect x="200" y="211" width="8" height="12" fill="#60A5FA"/>
+    <text x="307" y="222" fill="#60A5FA" font-size="13" font-weight="700">]</text>
+    <text x="418" y="222" text-anchor="end" fill="#E6EDF3" font-size="13">8%</text>
+    <text x="50" y="252" fill="#C084FC" font-size="13" font-weight="700">HTML/CSS</text>
+    <text x="190" y="252" fill="#C084FC" font-size="13" font-weight="700">[</text>
+    <rect x="200" y="241" width="104" height="12" fill="url(#hatch-4)" stroke="#C084FC" stroke-opacity="0.45" stroke-width="0.8"/>
+    <rect x="200" y="241" width="4" height="12" fill="#C084FC"/>
+    <text x="307" y="252" fill="#C084FC" font-size="13" font-weight="700">]</text>
+    <text x="418" y="252" text-anchor="end" fill="#E6EDF3" font-size="13">4%</text>
+
+    <!-- RIGHT PANEL: WEEKLY ACTIVITY & STREAK -->
+    <rect x="456" y="76" width="414" height="232" rx="6" fill="#0D1320" stroke="#232B3A" stroke-width="1.2"/>
+    <rect x="474" y="65" width="222" height="20" fill="#0B101B"/>
+    <text x="480" y="79" fill="#34D399" font-size="12" font-weight="700">┌ WEEKLY ACTIVITY &amp; STREAK ┐</text>
+
+    <text x="474" y="122" fill="#8B949E" font-size="12">Commits / 7d (Braille Telemetry)</text>
+    <text x="852" y="122" text-anchor="end" fill="#34D399" font-size="12" font-weight="700">sync via Actions</text>
+
+    <!-- Braille Telemetry Well -->
+    <rect x="474" y="136" width="378" height="58" rx="5" fill="#090E17" stroke="#1C2433" stroke-width="1.1"/>
+    <circle cx="488.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="488.0" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="488.0" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="493.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="493.0" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="504.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="504.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="504.5" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="504.5" cy="157.4" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="509.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="509.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="509.5" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="509.5" cy="157.4" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="521.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="521.0" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="521.0" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="526.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="526.0" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="526.0" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="537.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="537.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="542.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="554.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="559.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="570.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="570.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="575.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="575.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="587.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="592.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="603.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="603.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="608.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="608.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="620.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="620.0" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="620.0" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="625.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="625.0" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="625.0" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="636.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="636.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="636.5" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="636.5" cy="157.4" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="641.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="641.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="641.5" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="653.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="653.0" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="653.0" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="653.0" cy="157.4" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="658.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="658.0" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="658.0" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="658.0" cy="157.4" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="669.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="669.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="669.5" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="674.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="674.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="674.5" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="686.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="686.0" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="691.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="702.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="707.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="719.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="719.0" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="724.0" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="724.0" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="735.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="735.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="735.5" cy="163.6" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="740.5" cy="176.0" r="1.85" fill="#22D3EE" opacity="0.95"/>
+    <circle cx="740.5" cy="169.8" r="1.85" fill="#22D3EE" opacity="0.95"/>
+
+    <!-- 3 Metric Cards -->
+    <rect x="474" y="212" width="118" height="74" rx="5" fill="#0F1624" stroke="#232B3A" stroke-width="1.1"/>
+    <text x="533" y="246" text-anchor="middle" fill="#E6EDF3" font-size="17" font-weight="700">SYNC</text>
+    <text x="533" y="268" text-anchor="middle" fill="#8B949E" font-size="11" letter-spacing="0.8">TOTAL</text>
+
+    <rect x="604" y="212" width="118" height="74" rx="5" fill="#161414" stroke="#7C5318" stroke-width="1.3"/>
+    <path d="M635 247c-3.5 0-6-2.5-6-6 0-3.2 2.4-6.2 4.6-8.4.4-.4 1.1-.1 1 .5-.2 1.4.4 2.5 1.3 2.8-.2-2.2 1-4.8 2.8-6.4.4-.4 1.1 0 1 .6-.3 2.2 1.3 3.9 2.2 5.9.8 1.7.9 3.6.2 5.4-1 2.4-3.7 5.6-7.1 5.6z" fill="#F59E0B"/>
+    <text x="674" y="246" text-anchor="middle" fill="#F59E0B" font-size="17" font-weight="700">LIVE</text>
+    <text x="663" y="268" text-anchor="middle" fill="#F59E0B" font-size="11" letter-spacing="0.8">STREAK</text>
+
+    <rect x="734" y="212" width="118" height="74" rx="5" fill="#0F1624" stroke="#232B3A" stroke-width="1.1"/>
+    <text x="793" y="246" text-anchor="middle" fill="#34D399" font-size="17" font-weight="700">LIVE</text>
+    <text x="793" y="268" text-anchor="middle" fill="#8B949E" font-size="11" letter-spacing="0.8">BEST</text>
+
+    <!-- BOTTOM PANEL: ps aux | grep public-repos -->
+    <rect x="26" y="332" width="844" height="118" rx="6" fill="#0D1320" stroke="#232B3A" stroke-width="1.2"/>
+    <rect x="44" y="321" width="246" height="20" fill="#0B101B"/>
+    <text x="50" y="335" fill="#F59E0B" font-size="12" font-weight="700">┌ ps aux | grep public-repos ┐</text>
+
+    <text x="50" y="372" fill="#8B949E" font-size="12" font-weight="600">USER</text>
+    <text x="148" y="372" fill="#8B949E" font-size="12" font-weight="600">PID</text>
+    <text x="220" y="372" fill="#8B949E" font-size="12" font-weight="600">CPU%</text>
+    <text x="292" y="372" fill="#8B949E" font-size="12" font-weight="600">UPTIME</text>
+    <text x="386" y="372" fill="#8B949E" font-size="12" font-weight="600">COMMAND</text>
+    <line x1="50" y1="384" x2="846" y2="384" stroke="#232B3A" stroke-width="1"/>
+    <text x="50" y="410" fill="#F59E0B" font-size="12.5">Run "python build_assets.py" or trigger "Update btop++ Telemetry" in GitHub Actions to load live public repos.</text>
+  </g>
+</svg>

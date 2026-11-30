@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="42" viewBox="0 0 448 42" role="img" aria-label="Open portfolio kamaleshayyappan1145.web.app">
+  <style>text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace; }</style>
+  <path d="M 10 0.75 H 448 V 41.25 H 10 A 9.25 9.25 0 0 1 0.75 32 V 10 A 9.25 9.25 0 0 1 10 0.75 Z" fill="#0B101B" stroke="#232B3A" stroke-width="1.5"/>
+  <rect x="446" y="2" width="3" height="38" fill="#0B101B"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace">
+    <text x="24" y="25" font-size="12.5"><tspan fill="#8B949E">└ [q]uit [p]ortfolio: </tspan><tspan fill="#22D3EE" text-decoration="underline">kamaleshayyappan1145.web.app</tspan></text>
+  </g>
+</svg>
