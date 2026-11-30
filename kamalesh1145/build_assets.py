@@ -12,7 +12,7 @@ PORTFOLIO = "https://kamaleshayyappan1145.web.app/"
 
 def esc(s): return html.escape(s, quote=False)
 def S(text, col="w", bold=False): return (text, col, bold)
-PROMPT = [S("kamalesh", "g", True), S("@", "w"), S("pravartak", "c", True), S(":", "w"), S("~", "b"), S("$ ", "w")]
+PROMPT = [S("kamalesh", "g", True), S("@", "w"), S("homelab", "c", True), S(":", "w"), S("~", "b"), S("$ ", "w")]
 
 def tspans(spans):
     out = ""
@@ -76,10 +76,9 @@ def about():
             "    |        |   ", "    .--------.   ", "   (  ======  )  ", "    `--------'   "]
     logo_col = ["c", "c", "c", "v", "v", "v", "c", "c", "c"]
     info = [
-        [S("kamalesh", "g", True), S("@", "w"), S("pravartak", "c", True)],
+        [S("kamalesh", "g", True), S("@", "w"), S("homelab", "c", True)],
         [S("-------------------", "t")],
         [S("role     ", "c", True), S("Data Engineer, Automation Specialist")],
-        [S("org      ", "c", True), S("IITM Pravartak Technologies Foundation")],
         [S("base     ", "c", True), S("Chennai, India")],
         [S("edu      ", "c", True), S("B.Tech IT, Rajalakshmi Engineering College")],
         [S("shell    ", "c", True), S("bash, python")],
@@ -93,16 +92,16 @@ def about():
              blank(1.6),
              cmd(2.2, "neofetch")]
     t = 3.3
-    for i in range(11):
+    for i in range(len(info)):
         segs = []
         if i < len(logo): segs.append((X0, [S(logo[i], logo_col[i], True)]))
         segs.append((300, info[i]))
         lines.append({"t": t + i * 0.14, "segs": segs})
-    t2 = t + 11 * 0.14 + 0.4
+    t2 = t + len(info) * 0.14 + 0.4
     lines += [blank(t2), cmd(t2 + 0.3, "cat mission.txt"),
               out(t2 + 1.9, S("building workflows that scale.", "a")),
               blank(t2 + 2.0), {"t": t2 + 2.3, "cursor": True}]
-    term("terminal-about.svg", "kamalesh@pravartak: ~", lines, aria="Terminal showing whoami and neofetch for Kamalesh")
+    term("terminal-about.svg", "kamalesh@homelab: ~", lines, aria="Terminal showing whoami and neofetch for Kamalesh")
 
 # ---------------- SKILLS (tree) ----------------
 TREE = [
@@ -127,7 +126,7 @@ def skills():
             if note: spans.append(S("# " + note, "d"))
             lines.append(out(t, *spans)); t += 0.13; files += 1
     lines += [blank(t), out(t + 0.1, S(f"{len(TREE)} directories, {files} files", "d")), blank(t + 0.2), {"t": t + 0.5, "cursor": True}]
-    term("terminal-skills.svg", "kamalesh@pravartak: ~/skills", lines, aria="Skills shown as a tree: automation, web scraping, devops, data processing, languages")
+    term("terminal-skills.svg", "kamalesh@homelab: ~/skills", lines, aria="Skills shown as a tree: automation, web scraping, devops, data processing, languages")
 
 # ---------------- COMMAND HEADERS ----------------
 def header(fname, command, note, aria):
@@ -145,7 +144,7 @@ def footer():
     lines = [cmd(0.4, "exit"), out(1.4, S("logout", "w")),
              out(1.8, S("[process completed] thanks for stopping by.", "d")),
              out(2.2, S("portfolio: ", "d"), S("kamaleshayyappan1145.web.app", "c", True))]
-    term("terminal-footer.svg", "kamalesh@pravartak: ~", lines, hold=6, aria="Terminal exit message")
+    term("terminal-footer.svg", "kamalesh@homelab: ~", lines, hold=6, aria="Terminal exit message")
 
 about(); skills(); cta(); footer()
 header("cmd-streak.svg", "gh streak --user kamalesh1145", "current and longest contribution streaks", "Streak section")
