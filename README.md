@@ -1,21 +1,24 @@
 <div align="center">
 
-<img src="assets/terminal-about.svg" width="100%" alt="Terminal: whoami and neofetch for Kamalesh">
+<img src="assets/btop-header.svg" width="100%" alt="btop telemetry: whoami and system info for Kamalesh">
 
-<a href="https://kamaleshayyappan1145.web.app/"><img src="assets/cta-portfolio.svg" width="100%" alt="Open portfolio: kamaleshayyappan1145.web.app"></a>
+<p align="center">
+  <a href="https://kamaleshayyappan1145.web.app/"><img src="assets/cta-portfolio.svg" width="49%" alt="F1 Portfolio: kamaleshayyappan1145.web.app"></a>
+  <a href="https://www.linkedin.com/in/kamalesh-a-p/"><img src="assets/cta-linkedin.svg" width="49%" alt="F2 LinkedIn: linkedin.com/in/kamalesh-a-p"></a>
+</p>
 
-<a href="https://www.linkedin.com/in/kamalesh-a-p/"><img src="assets/cta-linkedin.svg" width="100%" alt="Open LinkedIn: linkedin.com/in/kamalesh-a-p"></a>
+<img src="assets/btop-skills.svg" width="100%" alt="Skills telemetry: automation, web-scraping, devops-infra, data-processing, languages">
 
-<img src="assets/terminal-skills.svg" width="100%" alt="Skills as a tree: automation, web-scraping, devops-infra, data-processing, languages">
+<img src="assets/btop-repos.svg" width="100%" alt="Public GitHub repositories as btop process table">
 
-<img src="assets/cmd-streak.svg" width="100%" alt="gh streak">
+<img src="assets/btop-streak-bar.svg" width="100%" alt="Panel: gh streak telemetry">
 
-<img src="https://streak-stats.demolab.com/?user=kamalesh1145&theme=dark&hide_border=true&background=0A0F1F&ring=00E5FF&fire=F59E0B&currStreakNum=E6EBFF&sideNums=E6EBFF&currStreakLabel=00E5FF&sideLabels=60A5FA&dates=6B789F" width="70%" alt="GitHub streak">
+<img src="https://streak-stats.demolab.com/?user=kamalesh1145&theme=dark&hide_border=true&background=0D1117&ring=00E5FF&fire=F59E0B&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=00E5FF&sideLabels=60A5FA&dates=8B949E" width="70%" alt="GitHub streak">
 
-<img src="assets/cmd-snake.svg" width="100%" alt="snake eats contributions">
+<img src="assets/btop-snake-bar.svg" width="100%" alt="Panel: contribution graph snake">
 
 <img src="assets/snake.svg" width="100%" alt="Snake eating the contribution graph">
 
-<a href="https://kamaleshayyappan1145.web.app/"><img src="assets/terminal-footer.svg" width="100%" alt="exit: see the portfolio"></a>
+<a href="https://kamaleshayyappan1145.web.app/"><img src="assets/btop-footer.svg" width="100%" alt="exit: open portfolio"></a>
 
 </div>
