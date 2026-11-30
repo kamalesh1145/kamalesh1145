@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="44" viewBox="0 0 896 44" role="img" aria-label="Panel: gh streak telemetry">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+  </style>
+  <rect x="0.6" y="0.6" width="894.8" height="42.8" rx="8" fill="#0D1117" stroke="#21262D" stroke-width="1.2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace">
+
+  <rect x="12" y="8" width="872" height="28" rx="6" fill="#11161F" stroke="#21262D"/>
+  <text x="26" y="26" fill="#F59E0B" font-size="12" font-weight="700">▸ net // gh streak</text>
+  <text x="720" y="26" fill="#8B949E" font-size="11">live streak stats</text>
+
+  </g>
+</svg>

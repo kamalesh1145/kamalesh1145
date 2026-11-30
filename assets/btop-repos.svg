@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="114" viewBox="0 0 896 114" role="img" aria-label="Public GitHub repositories as btop process table">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+  </style>
+  <rect x="0.6" y="0.6" width="894.8" height="112.8" rx="8" fill="#0D1117" stroke="#21262D" stroke-width="1.2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace">
+  <rect x="12" y="14" width="872" height="88" rx="6" fill="#11161F" stroke="#21262D"/>
+    <rect x="26" y="5" width="272" height="18" rx="4" fill="#0D1117"/>
+  <text x="36" y="18" fill="#F59E0B" font-size="12" font-weight="700">proc // public github repositories</text>
+  <text x="28" y="46" fill="#8B949E" font-size="11" font-weight="700">PID</text>
+  <text x="84" y="46" fill="#8B949E" font-size="11" font-weight="700">PUBLIC REPOSITORY</text>
+  <text x="315" y="46" fill="#8B949E" font-size="11" font-weight="700">LANG</text>
+  <text x="425" y="46" fill="#8B949E" font-size="11" font-weight="700">STARS</text>
+  <text x="500" y="46" fill="#8B949E" font-size="11" font-weight="700">PUSHED</text>
+  <text x="610" y="46" fill="#8B949E" font-size="11" font-weight="700">DESCRIPTION</text>
+  <line x1="24" y1="54" x2="872" y2="54" stroke="#21262D"/>
+  <text x="28" y="76" fill="#F59E0B" font-size="12">Run "python build_assets.py" or trigger the "Update btop Telemetry Assets" workflow to populate live public repos.</text>
+  </g>
+</svg>
