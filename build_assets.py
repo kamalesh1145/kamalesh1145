@@ -249,15 +249,25 @@ def get_contribution_telemetry():
 
 
 def build_braille_matrix(x0: float, y0: float, levels: list) -> str:
-    """Draws crisp 2x4 dot-matrix Braille bars so rendering is 100% font-independent."""
-    out = []
+    """Draws a continuously shifting 2x4 dot-matrix Braille waveform (GitHub SMIL compatible)."""
+    seq = list(levels[:16]) if levels else [3, 4, 3, 2, 1, 2, 1, 2, 3, 4, 4, 3, 2, 1, 2, 3]
+    if len(seq) < 16:
+        seq = (seq * ((16 // max(len(seq), 1)) + 1))[:16]
+    # Ensure visible wave motion even if recent days are all flat
+    if len(set(seq)) <= 1:
+        seq = [2, 3, 4, 3, 2, 1, 2, 1, 2, 3, 4, 4, 3, 2, 1, 2]
+
+    n = len(seq)
     col_step = 16.5
     dot_r = 1.85
     dx = 5.0
     dy = 6.2
     base_y = y0 + 26.0
 
-    for i, lvl in enumerate(levels[:16]):
+    # Tile pattern 3x (48 columns) so 22 visible columns inside the 366px clip always stay full
+    tiled = seq * 3
+    dots = []
+    for i, lvl in enumerate(tiled):
         cx = x0 + i * col_step
         lit_rows = max(1, min(4, lvl if lvl > 0 else 1))
         for col_offset in (0, dx):
@@ -265,12 +275,23 @@ def build_braille_matrix(x0: float, y0: float, levels: list) -> str:
                 cy = base_y - row * dy
                 if col_offset > 0 and row == lit_rows - 1 and (i % 3 == 0) and lit_rows > 1:
                     continue
-                opacity = "0.95" if lvl > 0 else "0.40"
-                out.append(
-                    f'    <circle cx="{cx + col_offset:.1f}" cy="{cy:.1f}" r="{dot_r}" '
+                opacity = "0.95" if lvl > 0 else "0.42"
+                dots.append(
+                    f'      <circle cx="{cx + col_offset:.1f}" cy="{cy:.1f}" r="{dot_r}" '
                     f'fill="{CYAN}" opacity="{opacity}"/>'
                 )
-    return "\n".join(out)
+
+    # Discrete 1-column shift per tick (0.45s/tick -> 7.2s seamless loop across n=16 columns)
+    shifts = ";".join(f"{-k * col_step:.1f} 0" for k in range(n))
+    dur = n * 0.45
+    return (
+        '    <g clip-path="url(#braille-clip)">\n'
+        '      <g>\n'
+        f'        <animateTransform attributeName="transform" type="translate" '
+        f'values="{shifts}" dur="{dur:.2f}s" calcMode="discrete" repeatCount="indefinite"/>\n'
+        + "\n".join(dots)
+        + '\n      </g>\n    </g>'
+    )
 
 
 def build_dashboard(public_repos: list, top_langs: list, contrib: dict):
@@ -297,7 +318,8 @@ def build_dashboard(public_repos: list, top_langs: list, contrib: dict):
             f'    <text x="50" y="{ly}" fill="{color}" font-size="13" font-weight="700">{esc(lang_name[:14])}</text>\n'
             f'    <text x="{bar_x - 10}" y="{ly}" fill="{color}" font-size="13" font-weight="700">[</text>\n'
             f'    <rect x="{bar_x}" y="{ly - 11}" width="{bar_w}" height="12" fill="url(#hatch-{idx})" stroke="{color}" stroke-opacity="0.45" stroke-width="0.8"/>\n'
-            f'    <rect x="{bar_x}" y="{ly - 11}" width="{fill_w}" height="12" fill="{color}"/>\n'
+            f'    <rect x="{bar_x}" y="{ly - 11}" width="{fill_w}" height="12" fill="{color}">'
+            f'<animate attributeName="width" from="0" to="{fill_w}" dur="{0.75 + idx * 0.14:.2f}s" fill="freeze"/></rect>\n'
             f'    <text x="{bar_x + bar_w + 3}" y="{ly}" fill="{color}" font-size="13" font-weight="700">]</text>\n'
             f'    <text x="418" y="{ly}" text-anchor="end" fill="{TEXT}" font-size="13">{pct}%</text>'
         )
@@ -360,6 +382,14 @@ def build_dashboard(public_repos: list, top_langs: list, contrib: dict):
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="896" height="{total_h}" viewBox="0 0 896 {total_h}" role="img" aria-label="btop++ Telemetry Dashboard for {esc(USERNAME)}">
   <defs>
 {hatches_str}
+    <clipPath id="braille-clip">
+      <rect x="480" y="140" width="366" height="50" rx="3"/>
+    </clipPath>
+    <linearGradient id="btop-scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{CYAN}" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="{CYAN}" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <style>
     text {{ font-family: {FONT}; }}
@@ -369,6 +399,9 @@ def build_dashboard(public_repos: list, top_langs: list, contrib: dict):
 
   <!-- Outer btop++ Frame -->
   <rect x="0.75" y="0.75" width="894.5" height="{total_h - 1.5}" rx="10" fill="{BG_OUTER}" stroke="{BORDER}" stroke-width="1.5"/>
+  <rect x="2" y="52" width="892" height="48" fill="url(#btop-scan)" opacity="0.45">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 {max(total_h - 110, 40)};0 0" dur="10s" repeatCount="indefinite"/>
+  </rect>
 
   <g font-family="{FONT}">
     <!-- Top Header Bar -->
@@ -376,7 +409,9 @@ def build_dashboard(public_repos: list, top_langs: list, contrib: dict):
     <text x="88" y="34" fill="{MUTED}" font-size="13">node:</text>
     <text x="132" y="34" fill="{TEXT}" font-size="13" font-weight="700">{esc(NODE_LABEL)}</text>
 
-    <circle cx="624" cy="29.5" r="3.5" fill="{GREEN}" class="healthy-dot"/>
+    <circle cx="624" cy="29.5" r="3.5" fill="{GREEN}" class="healthy-dot">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
     <text x="634" y="34" fill="{GREEN}" font-size="12.5" font-weight="600">HEALTHY</text>
     <text x="702" y="34" fill="{AMBER}" font-size="12.5" font-weight="600">STREAK: {esc(streak_str)}</text>
     <text x="870" y="34" text-anchor="end" fill="{MUTED}" font-size="12.5">{esc(now_ist)}</text>
@@ -406,7 +441,9 @@ def build_dashboard(public_repos: list, top_langs: list, contrib: dict):
     <text x="533" y="268" text-anchor="middle" fill="{MUTED}" font-size="11" letter-spacing="0.8">TOTAL</text>
 
     <rect x="604" y="212" width="118" height="74" rx="5" fill="{BG_STREAK}" stroke="{BORDER_AMBER}" stroke-width="1.3"/>
-    <path d="M635 247c-3.5 0-6-2.5-6-6 0-3.2 2.4-6.2 4.6-8.4.4-.4 1.1-.1 1 .5-.2 1.4.4 2.5 1.3 2.8-.2-2.2 1-4.8 2.8-6.4.4-.4 1.1 0 1 .6-.3 2.2 1.3 3.9 2.2 5.9.8 1.7.9 3.6.2 5.4-1 2.4-3.7 5.6-7.1 5.6z" fill="{AMBER}"/>
+    <path d="M635 247c-3.5 0-6-2.5-6-6 0-3.2 2.4-6.2 4.6-8.4.4-.4 1.1-.1 1 .5-.2 1.4.4 2.5 1.3 2.8-.2-2.2 1-4.8 2.8-6.4.4-.4 1.1 0 1 .6-.3 2.2 1.3 3.9 2.2 5.9.8 1.7.9 3.6.2 5.4-1 2.4-3.7 5.6-7.1 5.6z" fill="{AMBER}">
+      <animate attributeName="opacity" values="1;0.65;1;0.82;1" dur="1.8s" repeatCount="indefinite"/>
+    </path>
     <text x="674" y="246" text-anchor="middle" fill="{AMBER}" font-size="17" font-weight="700">{esc(streak_str)}</text>
     <text x="663" y="268" text-anchor="middle" fill="{AMBER}" font-size="11" letter-spacing="0.8">STREAK</text>
 
